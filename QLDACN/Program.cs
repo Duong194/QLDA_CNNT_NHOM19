@@ -4,11 +4,13 @@ using Microsoft.AspNetCore.Identity;
 using QLDACN.Data;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using QLDACN.Models;
+using QLDACN.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IEmailSender, EmailSender>();
 builder.Services.AddDbContext<RecyclingDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
            .ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning)));

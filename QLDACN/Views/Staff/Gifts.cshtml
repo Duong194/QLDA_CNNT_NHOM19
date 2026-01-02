@@ -1,0 +1,81 @@
+@model IEnumerable<QLDACN.Models.Gift>
+@{
+    ViewData["Title"] = "Quản lý Phần quà";
+    Layout = User.IsInRole("Admin") ? "~/Views/Shared/_AdminLayout.cshtml" : "~/Views/Shared/_StaffLayout.cshtml";
+}
+
+<header class="h-16 flex items-center justify-between px-8 bg-white/50 dark:bg-deep-teal/50 backdrop-blur-sm border-b border-gray-100 dark:border-white/5 z-20 sticky top-0">
+    <div class="flex flex-col">
+        <h2 class="text-xl font-bold text-deep-teal dark:text-white">Quản lý Phần quà</h2>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Danh sách quà tặng có thể đổi điểm</p>
+    </div>
+    <a asp-action="CreateGift" class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-bold rounded-xl hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20">
+        <span class="material-symbols-outlined text-xl">add</span>
+        Thêm quà mới
+    </a>
+</header>
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="w-full max-w-none mx-auto flex flex-col gap-6">
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-deep-teal dark:text-white">Danh sách phần quà</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-xs text-gray-400 border-b border-gray-100 dark:border-white/5">
+                            <th class="py-3 font-medium uppercase tracking-wider pl-4">Hình ảnh</th>
+                            <th class="py-3 font-medium uppercase tracking-wider">Tên quà</th>
+                            <th class="py-3 font-medium uppercase tracking-wider">Danh mục</th>
+                            <th class="py-3 font-medium uppercase tracking-wider">Điểm đổi</th>
+                            <th class="py-3 font-medium uppercase tracking-wider">Tồn kho</th>
+                            <th class="py-3 font-medium uppercase tracking-wider">Trạng thái</th>
+                            <th class="py-3 font-medium uppercase tracking-wider text-right pr-4">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        @foreach (var item in Model)
+                        {
+                            <tr class="border-b border-gray-50 dark:border-white/5 last:border-0 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                                <td class="py-4 pl-4">
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" alt="@item.Name" class="h-10 w-10 rounded-lg object-cover bg-gray-100" />
+                                    }
+                                    else
+                                    {
+                                        <div class="h-10 w-10 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-400">
+                                            <span class="material-symbols-outlined text-xl">image_not_supported</span>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="py-4 font-medium text-deep-teal dark:text-white">@item.Name</td>
+                                <td class="py-4 text-gray-600 dark:text-gray-300">@item.Category</td>
+                                <td class="py-4 text-primary font-bold">@item.PointsRequired.ToString("N0")</td>
+                                <td class="py-4 text-gray-600 dark:text-gray-300">@item.StockQuantity</td>
+                                <td class="py-4">
+                                    <span class="px-2 py-1 rounded text-xs font-bold @(item.Status == "Active" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")">
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td class="py-4 text-right pr-4">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a asp-action="EditGift" asp-route-id="@item.GiftId" class="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-primary/10 transition-colors" title="Sửa">
+                                            <span class="material-symbols-outlined text-xl">edit</span>
+                                        </a>
+                                        <form asp-action="DeleteGift" asp-route-id="@item.GiftId" method="post" class="inline" onsubmit="return confirm('Bạn có chắc muốn xóa không?');">
+                                            <button type="submit" class="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-colors" title="Xóa">
+                                                <span class="material-symbols-outlined text-xl">delete</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

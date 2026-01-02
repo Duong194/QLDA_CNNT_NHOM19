@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using QLDACN.Data;
 using QLDACN.Models;
+using QLDACN.Models.ViewModels;
 
 namespace QLDACN.Controllers
 {
@@ -13,20 +14,9 @@ namespace QLDACN.Controllers
         private readonly RecyclingDbContext _db;
         public AdminController(RecyclingDbContext db) { _db = db; }
 
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var totalUsers = await _db.Users.CountAsync();
-            var totalReceipts = await _db.WasteReceipts.CountAsync();
-            var totalRedemptions = await _db.GiftRedemptions.CountAsync();
-            var totalPointsIssued = await _db.PointTransactions.Where(p => p.TransactionType == "Issue").SumAsync(p => (decimal?)p.Points) ?? 0m;
-            var totalPointsRedeemed = await _db.PointTransactions.Where(p => p.TransactionType == "Redeem").SumAsync(p => (decimal?)p.Points) ?? 0m;
-
-            ViewData["TotalUsers"] = totalUsers;
-            ViewData["TotalReceipts"] = totalReceipts;
-            ViewData["TotalRedemptions"] = totalRedemptions;
-            ViewData["TotalPointsIssued"] = totalPointsIssued;
-            ViewData["TotalPointsRedeemed"] = totalPointsRedeemed;
-            return View();
+            return RedirectToAction(nameof(Users));
         }
 
         public async Task<IActionResult> Schedules(string? status)
@@ -74,6 +64,7 @@ namespace QLDACN.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> StaffCreate(RegisterViewModel model)
         {
             if (!ModelState.IsValid) return View(model);

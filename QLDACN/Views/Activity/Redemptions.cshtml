@@ -35,7 +35,7 @@
                                 <td class="py-4">#@d.RedemptionId</td>
                                 <td class="py-4">@d.TotalPointsSpent</td>
                                 <td class="py-4"><span class="@stClass">@stText</span></td>
-                                <td class="py-4">@d.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="py-4">@d.CreatedAt.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td>
                                 <td class="py-4">
                                     <a asp-action="RedemptionDetails" asp-route-id="@d.RedemptionId"
                                        class="px-3 py-1 rounded-lg text-xs font-bold bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20">

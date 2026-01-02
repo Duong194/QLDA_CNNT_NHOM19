@@ -3,6 +3,26 @@
   "WorkspaceRootPath": "C:\\QLKS\\QLDACN\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\views\\admin\\schedules.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\views\\admin\\schedules.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\views\\home\\rewards.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\views\\home\\rewards.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -21,10 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|solutionrelative:qldacn\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A440AD52-7195-4B2C-9377-38EC88C75A4E}|QLDACN\\QLDACN.csproj|c:\\qlks\\qldacn\\qldacn\\views\\home\\exchangerates.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -83,19 +99,68 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Rewards.cshtml",
-              "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\Rewards.cshtml",
-              "RelativeDocumentMoniker": "QLDACN\\Views\\Home\\Rewards.cshtml",
-              "ToolTip": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\Rewards.cshtml",
-              "RelativeToolTip": "QLDACN\\Views\\Home\\Rewards.cshtml",
-              "ViewState": "AgIAAG8AAAAAAAAAAAAAAMsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-13T03:12:29.684Z",
+              "Title": "StaffController.cs",
+              "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Controllers\\StaffController.cs",
+              "RelativeDocumentMoniker": "QLDACN\\Controllers\\StaffController.cs",
+              "ToolTip": "C:\\QLKS\\QLDACN\\QLDACN\\Controllers\\StaffController.cs",
+              "RelativeToolTip": "QLDACN\\Controllers\\StaffController.cs",
+              "ViewState": "AgIAALoAAAAAAAAAAAAgwAQBAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T06:38:05.515Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "QLDACN\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "QLDACN\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-23T03:51:26.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Schedules.cshtml",
+              "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Admin\\Schedules.cshtml",
+              "RelativeDocumentMoniker": "QLDACN\\Views\\Admin\\Schedules.cshtml",
+              "ToolTip": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Admin\\Schedules.cshtml",
+              "RelativeToolTip": "QLDACN\\Views\\Admin\\Schedules.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAawBMAAAChAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T15:46:58.84Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "QLDACN\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\QLKS\\QLDACN\\QLDACN\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "QLDACN\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAwwG4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T15:10:05.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Rewards.cshtml",
+              "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\Rewards.cshtml",
+              "RelativeDocumentMoniker": "QLDACN\\Views\\Home\\Rewards.cshtml",
+              "ToolTip": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\Rewards.cshtml",
+              "RelativeToolTip": "QLDACN\\Views\\Home\\Rewards.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAAAI4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-13T03:12:29.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "ReceiptDetails.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Staff\\ReceiptDetails.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Staff\\ReceiptDetails.cshtml",
@@ -107,7 +172,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 7,
               "Title": "CreateReceipt.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Staff\\CreateReceipt.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Staff\\CreateReceipt.cshtml",
@@ -119,7 +184,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
               "Title": "Users.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Admin\\Users.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Admin\\Users.cshtml",
@@ -131,7 +196,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
               "Title": "site.css",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\wwwroot\\css\\site.css",
               "RelativeDocumentMoniker": "QLDACN\\wwwroot\\css\\site.css",
@@ -143,7 +208,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 10,
               "Title": "ExchangeRates.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\ExchangeRates.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Home\\ExchangeRates.cshtml",
@@ -155,7 +220,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "Register.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Account\\Register.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Account\\Register.cshtml",
@@ -167,7 +232,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Account\\Login.cshtml",
@@ -179,7 +244,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 13,
               "Title": "20251212050000_AddWasteTypeCategorySeed.cs",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Migrations\\20251212050000_AddWasteTypeCategorySeed.cs",
               "RelativeDocumentMoniker": "QLDACN\\Migrations\\20251212050000_AddWasteTypeCategorySeed.cs",
@@ -191,7 +256,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 14,
               "Title": "RecyclingDbContextModelSnapshot.cs",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Migrations\\RecyclingDbContextModelSnapshot.cs",
               "RelativeDocumentMoniker": "QLDACN\\Migrations\\RecyclingDbContextModelSnapshot.cs",
@@ -203,7 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 15,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Program.cs",
               "RelativeDocumentMoniker": "QLDACN\\Program.cs",
@@ -215,7 +280,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Shared\\_Layout.cshtml",
@@ -227,7 +292,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 17,
               "Title": "_Layout.cshtml.css",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Shared\\_Layout.cshtml.css",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Shared\\_Layout.cshtml.css",
@@ -239,7 +304,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 16,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Home\\Index.cshtml",
@@ -251,7 +316,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 18,
               "Title": "Privacy.cshtml",
               "DocumentMoniker": "C:\\QLKS\\QLDACN\\QLDACN\\Views\\Home\\Privacy.cshtml",
               "RelativeDocumentMoniker": "QLDACN\\Views\\Home\\Privacy.cshtml",

@@ -63,11 +63,11 @@
                 <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="text-xs text-gray-500">Ghi chú</label>
-                        <textarea name="note" rows="3" class="mt-1 w-full rounded-lg border-gray-200 dark:border-white/10 bg-white dark:bg-white/5" placeholder="Thông tin bổ sung (không bắt buộc)"></textarea>
+                        <textarea name="note" rows="3" class="mt-1 w-full rounded-lg border-gray-200 dark:border-white/10 bg-white dark:bg-white/5" placeholder="Thông tin bổ sung (không bắt buộc)">@ViewBag.Note</textarea>
                     </div>
                     <div>
                         <label class="text-xs text-gray-500">Địa chỉ giao quà</label>
-                        <input name="deliveryAddress" type="text" class="mt-1 w-full rounded-lg border-gray-200 dark:border-white/10 bg-white dark:bg-white/5" placeholder="Ví dụ: 123 Nguyễn Trãi, Quận 1" />
+                        <input name="deliveryAddress" type="text" value="@ViewBag.DeliveryAddress" class="mt-1 w-full rounded-lg border-gray-200 dark:border-white/10 bg-white dark:bg-white/5" placeholder="Ví dụ: 123 Nguyễn Trãi, Quận 1" />
                     </div>
                 </div>
             </div>

@@ -1,0 +1,67 @@
+@model QLDACN.Models.Gift
+@{
+    ViewData["Title"] = "Chỉnh sửa Phần quà";
+    Layout = User.IsInRole("Admin") ? "~/Views/Shared/_AdminLayout.cshtml" : "~/Views/Shared/_StaffLayout.cshtml";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Chỉnh sửa Phần quà</h1>
+    
+    <div class="bg-white dark:bg-gray-800 shadow-md rounded-lg p-6">
+        <form asp-action="EditGift" method="post">
+            <input type="hidden" asp-for="GiftId" />
+            <div asp-validation-summary="ModelOnly" class="text-red-500 text-sm mb-4"></div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tên quà</label>
+                <input asp-for="Name" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" />
+                <span asp-validation-for="Name" class="text-red-500 text-xs"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Category" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Danh mục</label>
+                <input asp-for="Category" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" />
+                <span asp-validation-for="Category" class="text-red-500 text-xs"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mô tả</label>
+                <textarea asp-for="Description" rows="3" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50"></textarea>
+                <span asp-validation-for="Description" class="text-red-500 text-xs"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ImageUrl" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Link hình ảnh (URL)</label>
+                <input asp-for="ImageUrl" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" />
+                <span asp-validation-for="ImageUrl" class="text-red-500 text-xs"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label asp-for="PointsRequired" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Điểm yêu cầu</label>
+                    <input asp-for="PointsRequired" type="number" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" />
+                    <span asp-validation-for="PointsRequired" class="text-red-500 text-xs"></span>
+                </div>
+                <div>
+                    <label asp-for="StockQuantity" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Số lượng tồn kho</label>
+                    <input asp-for="StockQuantity" type="number" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" />
+                    <span asp-validation-for="StockQuantity" class="text-red-500 text-xs"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Trạng thái</label>
+                <select asp-for="Status" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+                <span asp-validation-for="Status" class="text-red-500 text-xs"></span>
+            </div>
+
+            <div class="flex items-center justify-end mt-6 gap-4">
+                <a asp-action="Gifts" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">Hủy bỏ</a>
+                <button type="submit" class="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-6 rounded shadow transition-colors">Cập nhật</button>
+            </div>
+        </form>
+    </div>
+</div>

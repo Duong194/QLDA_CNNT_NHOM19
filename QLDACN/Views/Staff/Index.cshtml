@@ -1,95 +1,260 @@
+@model QLDACN.Models.ViewModels.StaffDashboardViewModel
 @{
-    ViewData["Title"] = "Nhân viên";
-    Layout = null;
+    ViewData["Title"] = "Bảng điều khiển";
+    Layout = "~/Views/Shared/_StaffLayout.cshtml";
 }
-<!DOCTYPE html>
-<html class="light" lang="vi">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nhân viên - Bảng điều khiển</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        primary: "#11d473",
-                        "primary-dark": "#0e9f56",
-                        "deep-teal": "#0d1b14",
-                        "background-light": "#f6f8f7",
-                        "background-dark": "#102219",
-                    },
-                    fontFamily: { display: ["Inter", "sans-serif"] },
-                    borderRadius: { "2xl": "1rem" }
-                }
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<header class="h-16 flex items-center justify-between px-8 bg-white/50 dark:bg-deep-teal/50 backdrop-blur-sm border-b border-gray-100 dark:border-white/5 z-20 sticky top-0">
+    <div class="flex flex-col">
+        <h2 class="text-xl font-bold text-deep-teal dark:text-white">Bảng điều khiển</h2>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Tổng quan số liệu hệ thống</p>
+    </div>
+    <div class="text-sm font-medium text-gray-500 dark:text-gray-400">
+        Cập nhật: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+    </div>
+</header>
+
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col justify-between h-32">
+            <div class="flex items-center gap-3 text-gray-500 dark:text-gray-400">
+                <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">receipt_long</span>
+                <span class="text-sm font-bold">Tổng phiếu ghi nhận</span>
+            </div>
+            <div class="text-3xl font-black text-deep-teal dark:text-white">@Model.TotalReceipts</div>
+        </div>
+
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col justify-between h-32">
+            <div class="flex items-center gap-3 text-gray-500 dark:text-gray-400">
+                <span class="material-symbols-outlined text-orange-500 bg-orange-500/10 p-2 rounded-lg">redeem</span>
+                <span class="text-sm font-bold">Tổng đơn đổi quà</span>
+            </div>
+            <div class="text-3xl font-black text-deep-teal dark:text-white">@Model.TotalRedemptions</div>
+        </div>
+
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col justify-between h-32">
+            <div class="flex items-center gap-3 text-gray-500 dark:text-gray-400">
+                <span class="material-symbols-outlined text-blue-500 bg-blue-500/10 p-2 rounded-lg">group</span>
+                <span class="text-sm font-bold">Người dùng web</span>
+            </div>
+            <div class="text-3xl font-black text-deep-teal dark:text-white">@Model.TotalUsers</div>
+        </div>
+
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-16 h-16 bg-red-500/10 rounded-bl-full -mr-4 -mt-4"></div>
+            <div class="flex items-center gap-3 text-gray-500 dark:text-gray-400 z-10">
+                <span class="material-symbols-outlined text-red-500 bg-red-500/10 p-2 rounded-lg">pending_actions</span>
+                <span class="text-sm font-bold">Lịch chờ xử lý</span>
+            </div>
+            <div class="flex items-end gap-2 z-10">
+                <div class="text-3xl font-black text-red-500">@Model.PendingSchedules</div>
+                <div class="text-xs text-gray-400 mb-1">/ @(Model.ApprovedSchedules + Model.PendingSchedules) tổng lịch</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Schedule Status -->
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col">
+            <h3 class="text-lg font-bold text-deep-teal dark:text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">pie_chart</span>
+                Trạng thái Lịch thu gom
+            </h3>
+            <div class="flex-1 flex items-center justify-center relative h-64">
+                <canvas id="schedulesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Delivery Status -->
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col">
+            <h3 class="text-lg font-bold text-deep-teal dark:text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-orange-500">pie_chart</span>
+                Trạng thái Giao quà
+            </h3>
+            <div class="flex-1 flex items-center justify-center relative h-64">
+                <canvas id="deliveriesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- User Growth -->
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm flex flex-col">
+            <h3 class="text-lg font-bold text-deep-teal dark:text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-500">show_chart</span>
+                Tăng trưởng Người dùng
+            </h3>
+            <div class="flex-1 flex items-center justify-center relative h-64">
+                <canvas id="usersChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Top Gifts -->
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm">
+            <h3 class="text-lg font-bold text-deep-teal dark:text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-500">leaderboard</span>
+                Top Phần quà được đổi
+            </h3>
+            <div class="relative h-72">
+                <canvas id="giftsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Waste Types -->
+        <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm">
+            <h3 class="text-lg font-bold text-deep-teal dark:text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-green-500">recycling</span>
+                Top Vật liệu được thu gom
+            </h3>
+            <div class="relative h-72">
+                <canvas id="wasteChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configuration
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#6b7280';
+    Chart.defaults.scale.grid.color = 'rgba(243, 244, 246, 0.6)';
+
+    // 1. Schedules Chart (Pie)
+    const ctxSchedules = document.getElementById('schedulesChart').getContext('2d');
+    new Chart(ctxSchedules, {
+        type: 'doughnut',
+        data: {
+            labels: ['Đã duyệt', 'Chờ xử lý'],
+            datasets: [{
+                data: [@Model.ApprovedSchedules, @Model.PendingSchedules],
+                backgroundColor: ['#11d473', '#f87171'],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+            },
+            cutout: '70%'
+        }
+    });
+
+    // 2. Deliveries Chart (Pie)
+    const ctxDeliveries = document.getElementById('deliveriesChart').getContext('2d');
+    new Chart(ctxDeliveries, {
+        type: 'doughnut',
+        data: {
+            labels: ['Đã giao/Duyệt', 'Chờ xử lý'],
+            datasets: [{
+                data: [@Model.CompletedRedemptions, @Model.PendingRedemptions],
+                backgroundColor: ['#3b82f6', '#fbbf24'],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+            },
+            cutout: '70%'
+        }
+    });
+
+    // 3. User Growth Chart (Line)
+    const ctxUsers = document.getElementById('usersChart').getContext('2d');
+    new Chart(ctxUsers, {
+        type: 'line',
+        data: {
+            labels: @Json.Serialize(Model.UserGrowthLabels),
+            datasets: [{
+                label: 'Người dùng mới',
+                data: @Json.Serialize(Model.UserGrowthData),
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#3b82f6',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                x: { grid: { display: false } }
             }
         }
-    </script>
-    <style>.material-symbols-outlined{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}</style>
-    </head>
-<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display antialiased overflow-hidden">
-    <div class="flex h-screen w-full">
-        <aside class="hidden md:flex flex-col w-64 h-full bg-deep-teal text-white flex-shrink-0">
-            <div class="p-6 flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-deep-teal text-xl">recycling</span>
-                </div>
-                <h1 class="text-xl font-bold tracking-tight">Trash to Reward</h1>
-            </div>
-            <nav class="flex-1 px-4 py-4 flex flex-col gap-2">
-                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary border border-primary/20" asp-controller="Staff" asp-action="Index">
-                    <span class="material-symbols-outlined">dashboard</span>
-                    <span class="text-sm font-medium">Bảng điều khiển</span>
-                </a>
-                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors" asp-controller="Staff" asp-action="Schedules">
-                    <span class="material-symbols-outlined">event</span>
-                    <span class="text-sm font-medium">Lịch thu gom</span>
-                </a>
-                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors" asp-controller="Staff" asp-action="Receipts">
-                    <span class="material-symbols-outlined">receipt_long</span>
-                    <span class="text-sm font-medium">Ghi nhận thu gom</span>
-                </a>
-                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors" asp-controller="Staff" asp-action="Deliveries">
-                    <span class="material-symbols-outlined">local_shipping</span>
-                    <span class="text-sm font-medium">Lịch giao quà</span>
-                </a>
-            </nav>
-            <form asp-controller="Account" asp-action="Logout" method="post" class="px-4 py-4 mt-auto">
-                @{
-                    var staffName = User?.Identity?.Name ?? "Nhân viên";
-                    var staffInitial = string.IsNullOrWhiteSpace(staffName) ? "NV" : staffName.Substring(0,1).ToUpperInvariant();
-                }
-                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 transition-colors border border-white/10">
-                    <div class="w-7 h-7 rounded-full bg-primary text-deep-teal flex items-center justify-center font-bold">@staffInitial</div>
-                    <span class="text-sm font-medium flex-1 text-left">@staffName</span>
-                    <span class="material-symbols-outlined">logout</span>
-                </button>
-            </form>
-        </aside>
-        <main class="flex-1 flex flex-col h-full overflow-hidden bg-[#f8fcfa] dark:bg-background-dark relative">
-            <header class="h-16 flex items-center justify-between px-8 bg-white/50 dark:bg-deep-teal/50 backdrop-blur-sm border-b border-gray-100 dark:border-white/5 z-20 sticky top-0">
-                <div class="flex flex-col">
-                    <h2 class="text-xl font-bold text-deep-teal dark:text-white">Bảng điều khiển</h2>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Tổng quan tác vụ dành cho nhân viên</p>
-                </div>
-            </header>
-            <div class="flex-1 overflow-y-auto p-8">
-                <div class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm">
-                        <h3 class="text-lg font-bold text-deep-teal dark:text-white">Phiếu ghi nhận</h3>
-                        <p class="text-3xl font-bold mt-2 text-primary">@ViewData["TotalReceipts"]</p>
-                    </div>
-                    <div class="bg-white dark:bg-[#1a2c24] rounded-2xl p-6 border border-gray-100 dark:border-white/5 shadow-sm">
-                        <h3 class="text-lg font-bold text-deep-teal dark:text-white">Đơn giao quà</h3>
-                        <p class="text-3xl font-bold mt-2 text-primary">@ViewData["TotalRedemptions"]</p>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-</body>
-</html>
+    });
+
+    // 4. Top Gifts Chart (Bar)
+    const ctxGifts = document.getElementById('giftsChart').getContext('2d');
+    new Chart(ctxGifts, {
+        type: 'bar',
+        data: {
+            labels: @Json.Serialize(Model.TopGifts.Select(x => x.GiftName)),
+            datasets: [{
+                label: 'Số lượng đổi',
+                data: @Json.Serialize(Model.TopGifts.Select(x => x.TotalRedeemed)),
+                backgroundColor: '#ec4899',
+                borderRadius: 6,
+                barPercentage: 0.6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // 5. Top Waste Types Chart (Bar)
+    const ctxWaste = document.getElementById('wasteChart').getContext('2d');
+    new Chart(ctxWaste, {
+        type: 'bar',
+        data: {
+            labels: @Json.Serialize(Model.TopWasteTypes.Select(x => x.WasteTypeName)),
+            datasets: [{
+                label: 'Số lượng (kg/đv)',
+                data: @Json.Serialize(Model.TopWasteTypes.Select(x => x.TotalQuantity)),
+                backgroundColor: '#11d473',
+                borderRadius: 6,
+                barPercentage: 0.6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>

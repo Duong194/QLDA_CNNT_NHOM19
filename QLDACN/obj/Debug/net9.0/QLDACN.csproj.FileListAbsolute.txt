@@ -219,3 +219,4 @@ C:\QLKS\QLDACN\QLDACN\obj\Debug\net9.0\compressed\z1q49kyi06-zwag0cyh1o.gz
 C:\QLKS\QLDACN\QLDACN\obj\Debug\net9.0\compressed\kquo64g034-zwag0cyh1o.gz
 C:\QLKS\QLDACN\QLDACN\obj\Debug\net9.0\compressed\xq3ta6snss-belyjw26bl.gz
 C:\QLKS\QLDACN\QLDACN\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+C:\QLKS\QLDACN\QLDACN\obj\Debug\net9.0\QLDACN.sourcelink.json

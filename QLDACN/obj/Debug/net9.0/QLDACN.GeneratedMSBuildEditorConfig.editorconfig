@@ -64,10 +64,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGVsaXZlcmllcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/QLKS/QLDACN/QLDACN/Views/Admin/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/QLKS/QLDACN/QLDACN/Views/Admin/Receipts.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmVjZWlwdHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -116,16 +112,44 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/QLKS/QLDACN/QLDACN/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/QLKS/QLDACN/QLDACN/Views/Shared/_StaffLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9TdGFmZkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/QLKS/QLDACN/QLDACN/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/QLKS/QLDACN/QLDACN/Views/Staff/CreateGift.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcQ3JlYXRlR2lmdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/QLKS/QLDACN/QLDACN/Views/Staff/CreateReceipt.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcQ3JlYXRlUmVjZWlwdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/QLKS/QLDACN/QLDACN/Views/Staff/CreateWasteType.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcQ3JlYXRlV2FzdGVUeXBlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/QLKS/QLDACN/QLDACN/Views/Staff/Deliveries.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcRGVsaXZlcmllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/QLKS/QLDACN/QLDACN/Views/Staff/EditGift.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcRWRpdEdpZnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/QLKS/QLDACN/QLDACN/Views/Staff/EditWasteType.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcRWRpdFdhc3RlVHlwZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/QLKS/QLDACN/QLDACN/Views/Staff/Gifts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcR2lmdHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/QLKS/QLDACN/QLDACN/Views/Staff/Index.cshtml]
@@ -146,6 +170,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/QLKS/QLDACN/QLDACN/Views/Staff/Schedules.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcU2NoZWR1bGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/QLKS/QLDACN/QLDACN/Views/Staff/WasteTypes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcV2FzdGVUeXBlcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/QLKS/QLDACN/QLDACN/Views/User/Index.cshtml]

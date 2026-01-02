@@ -42,6 +42,7 @@ namespace QLDACN.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("PickupAddress,ScheduledDate,Note")] PickupSchedule input)
         {
             if (string.IsNullOrWhiteSpace(input.PickupAddress))
